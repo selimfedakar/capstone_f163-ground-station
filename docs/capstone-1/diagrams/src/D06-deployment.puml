@@ -1,0 +1,31 @@
+@startuml D06-deployment
+!include _style.iuml
+title D-06 Deployment view (fall: simulator, spring: real cars)
+
+node "Trackside laptop" as LAP {
+  node "Python 3.10+ runtime" {
+    artifact "uvicorn + FastAPI server\n:8000" as SRV
+    artifact "Car simulator x N\n(fall only)" as SIM
+  }
+  database "SQLite file" as DBF
+  node "Browser" as BR1 {
+    artifact "Web UI (static bundle)"
+  }
+}
+node "Phone / tablet" as PH {
+  node "Mobile browser" {
+    artifact "Web UI (responsive)"
+  }
+}
+node "RC car (spring)" as CAR {
+  node "Onboard computer\n(Raspberry Pi / Jetson)" {
+    artifact "CMP onboard stack\n+ /ws/car client" as OBS
+  }
+}
+
+SIM --> SRV : WebSocket /ws/car\n(loopback)
+OBS --> SRV : WebSocket /ws/car\n(Wi-Fi LAN)
+BR1 --> SRV : /ws/ui + HTTP /api
+PH --> SRV : /ws/ui + HTTP /api\n(Wi-Fi LAN)
+SRV --> DBF
+@enduml

@@ -1,0 +1,114 @@
+@startuml D12-class-server
+!include _style.iuml
+title D-12 Design classes: ground station server (v1.1 prototype)
+skinparam classAttributeIconSize 0
+
+class AppState {
+  cars : Dict[str, CarConn]
+  ui_clients : Set[WebSocket]
+  track : Track
+  race : Dict or None
+  +register_car(car)
+  +unregister_car(car)
+  +get_car(car_id) : CarConn
+  +car_snapshot() : List[Dict]
+  +add_ui(ws) / remove_ui(ws)
+  +broadcast_ui(message)
+}
+class CarConn {
+  car_id : str
+  session_id : int
+  mode : str
+  fw : str or None
+  last_t : float or None
+  cseq : int
+  in_race : bool
+  race_lap : int
+  race_start_t : float or None
+}
+class PendingControl {
+  ts : float
+  throttle : float
+  steering : float
+  recv_t : float
+  sent_mono : float
+  ui_rtt_ms : float or None
+}
+class ServerLap {
+  lap_number : int
+  t : float
+  has_car_time : bool
+}
+class Track {
+  name : str
+  anchor_lat, anchor_lon : float
+  width_m : float
+  centerline : list of x,y points
+  length_m : float
+  +to_local(lat, lon) : (x, y)
+  +to_gps(x, y) : (lat, lon)
+  +locate(x, y, hint) : (s, distance, segment)
+  +is_off_track(distance) : bool
+}
+class LapTracker {
+  lap_number : int
+  - progress : float
+  - off_track_s : float
+  - lap_start_t : float or None
+  +update(x, y, t, speed) : (LapEvent?, s, off)
+  +start_at(t)
+  +abandon()
+}
+class LapEvent <<value>> {
+  lap_number : int
+  lap_time_s : float
+  t : float
+  valid : bool
+  off_track_s : float
+}
+class Database {
+  path : str
+  +start() / stop() / flush()
+  +create_session(...) : int
+  +queue_telemetry(row)
+  +queue_lap(...) / queue_control(...)
+  +list_sessions() / get_telemetry(...) / get_laps(id)
+  +compute_kpis(id, window) : Dict
+  +create_race(...) / race_results(id)
+  +close_orphans()
+}
+class "race module" as Race <<functions>> {
+  +start_race(state, db, name, laps, reset)
+  +finish_race(state, db, reason)
+  +enter_car(state, db, car, now)
+  +leave_race(state, db, car)
+}
+class "ws_car handler" as WSC <<functions>> {
+  +handle_car(ws, state, db)
+}
+class "ws_ui handler" as WSU <<functions>> {
+  +handle_ui(ws, state, db)
+}
+class "REST router" as API <<functions>> {
+  /api/health, /api/track
+  /api/sessions/...
+  /api/races/...
+}
+
+AppState "1" o-- "0..*" CarConn
+AppState "1" --> "1" Track
+CarConn "1" *-- "1" LapTracker
+CarConn "1" *-- "0..*" PendingControl : pending by cseq
+CarConn "1" --> "0..1" ServerLap : last
+LapTracker --> Track
+LapTracker ..> LapEvent : creates
+WSC ..> AppState
+WSC ..> Database
+WSC ..> Race
+WSU ..> AppState
+WSU ..> Database
+API ..> Database
+API ..> Race
+Race ..> AppState
+Race ..> Database
+@enduml

@@ -1,0 +1,42 @@
+@startuml D08-seq-manual-control
+!include _style.iuml
+title D-08 Sequence: manual drive command with acknowledgement (UC-04, latency)
+autonumber
+
+actor Operator as O
+participant "Web client" as W
+participant "Operator gateway" as G
+participant "Session state" as S
+participant "Vehicle" as V
+participant "Storage" as D
+
+W -> G : ping {ts}
+G --> W : pong {ts, server_time}
+W -> W : ui_rtt = now - ts
+
+O -> W : hold key / lever
+loop while held, <= 30 Hz, heartbeat 100 ms
+  W -> G : control {car_id, throttle, steering, ts, ui_rtt_ms}
+  G -> G : clamp to [-1, 1]
+  G -> S : look up car
+  alt car in auto mode
+    G -> D : log command (forwarded = false)
+  else car in manual mode
+    G -> S : cseq += 1; remember pending(cseq, sent_mono)
+    G -> V : control {throttle, steering, ts, cseq}
+    V -> V : apply actuation
+    V --> G : control_ack {cseq}
+    G -> G : ack_rtt = mono_now - sent_mono
+    G -> D : log command (ack_rtt_ms, ui_rtt_ms)
+    G --> W : control_ack {ts, car_rtt_ms}
+    W -> W : loop time = now - ts\n(shown as "Command delay", p95 of last 5 s)
+  end
+end
+O -> W : release
+W -> G : control {0, 0}
+note over G, V
+  No acknowledgement within 2 s: the command is logged
+  as unacknowledged (counts toward "commands lost").
+  Vehicle side: no command for 0.5 s -> throttle decays to 0.
+end note
+@enduml

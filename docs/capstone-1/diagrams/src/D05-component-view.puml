@@ -1,0 +1,49 @@
+@startuml D05-component-view
+!include _style.iuml
+title D-05 Component view: ground station
+skinparam componentStyle rectangle
+
+package "Web client (browser)" {
+  [Drive view] as DV
+  [Live view] as LV
+  [Dashboard view] as DBV
+  [Connection manager\n(live store, reconnect)] as CM
+  [REST client] as RC
+}
+
+package "Ground station server" {
+  [Vehicle gateway\n(/ws/car)] as VG
+  [Operator gateway\n(/ws/ui)] as OG
+  [Session & fan-out state] as ST
+  [Lap timing\n(track locator, lap tracker)] as LT
+  [Race control] as RCN
+  [Storage & KPI engine] as DB
+  [REST API (/api/*)] as API
+  [Track configuration] as TR
+}
+
+database "SQLite\n(data/f163.db)" as SQL
+node "Vehicle\n(CMP stack / simulator)" as VH
+file "Track file\n(F163_TRACK, JSON)" as TF
+
+VH <--> VG : IF-1
+DV --> CM
+LV --> CM
+CM <--> OG : IF-2
+DBV --> RC
+LV --> RC
+RC --> API : IF-3
+VG --> ST
+VG --> LT
+VG --> DB
+OG --> ST
+OG --> DB
+LT --> TR
+RCN --> ST
+RCN --> DB
+API --> DB
+API --> RCN
+API --> TR
+TR ..> TF : IF-4 reads
+DB --> SQL
+@enduml

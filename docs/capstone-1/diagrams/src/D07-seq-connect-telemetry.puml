@@ -1,0 +1,41 @@
+@startuml D07-seq-connect-telemetry
+!include _style.iuml
+title D-07 Sequence: vehicle connects and streams telemetry (UC-01, UC-02, UC-06)
+autonumber
+
+participant "Vehicle" as V
+participant "Vehicle gateway" as G
+participant "Session &\nfan-out state" as S
+participant "Lap timing" as L
+participant "Storage" as D
+participant "Operator UIs" as U
+
+V -> G : hello {car_id, fw, mode}
+G -> D : create session row
+D --> G : session_id
+G -> S : register car (replaces an\nold connection with the same id)
+G --> V : hello_ack {session_id, server_time}
+G -> U : car_connected {car_id, session_id, mode, fw}
+
+loop every 50 ms (20 Hz)
+  V -> G : telemetry {seq, t, imu, gps, speed, ...}
+  alt seq missing or not an integer
+    G -> G : drop frame, log warning
+  else valid frame
+    G -> G : stamp recv_t;\nnon-numeric readings -> null
+    G -> L : update(position, t, speed)
+    L --> G : (lap event?, track_s, off_track)
+    G -> D : queue row (batched: 50 rows or 1 s)
+    G -> U : telemetry (verbatim)
+    opt lap completed
+      G -> D : insert lap (source = server)
+      G -> U : lap {lap_time_s, valid, race_lap, ...}
+    end
+  end
+end
+
+V -> G : (socket closes)
+G -> D : flush queue; set ended_at
+G -> S : unregister car
+G -> U : car_disconnected
+@enduml

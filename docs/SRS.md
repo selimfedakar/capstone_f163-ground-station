@@ -1,5 +1,7 @@
 # Software Requirements Specification (SRS)
 
+> **Superseded.** This document is kept for history. The current version is `docs/capstone-1/01-requirements/SRS.md` (v2.0).
+
 Project 2627-F-163 Autonomous RC Car Racing Platform, Software Engineering (SEN) lane.
 
 Course: SEN4991 Capstone Project I, Fall 2026-2027, Bahcesehir University.

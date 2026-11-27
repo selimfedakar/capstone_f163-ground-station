@@ -1,0 +1,77 @@
+@startuml D03-domain-model
+!include _style.iuml
+title D-03 Domain model (conceptual, implementation-independent)
+hide methods
+
+class Car {
+  carId : text
+  firmware : text
+}
+class Session {
+  sessionId : integer
+  mode : {manual, auto}
+  startedAt : timestamp
+  endedAt : timestamp [0..1]
+}
+class TelemetrySample {
+  seq : integer
+  carTime : timestamp
+  receivedAt : timestamp
+  position : GNSS fix [0..1]
+  speed : m/s [0..1]
+  heading : deg [0..1]
+  imu : 6-axis reading [0..1]
+  battery : V [0..1]
+  appliedThrottle : -1..1
+  appliedSteering : -1..1
+  offTrack : bool [0..1]
+}
+class Lap {
+  lapNumber : integer
+  lapTime : s
+  crossingTime : timestamp
+  valid : bool
+  source : {server, car}
+  offTrackTime : s
+}
+class ControlCommand {
+  throttle : -1..1
+  steering : -1..1
+  sentAt : timestamp
+  forwarded : bool
+  ackRoundTrip : ms [0..1]
+}
+class Race {
+  name : text
+  lapTarget : integer [0..1]
+  startedAt : timestamp
+  endedAt : timestamp [0..1]
+}
+class RaceEntry {
+  startTime : timestamp
+  endTime : timestamp [0..1]
+  position : integer
+}
+class Track {
+  name : text
+  anchor : GNSS point
+  width : m
+  centreline : polyline, metres
+  length : m
+}
+class "KPI report" as KPI {
+  derived, never stored
+}
+
+Car "1" -- "0..*" Session : connects as >
+Session "1" *-- "0..*" TelemetrySample
+Session "1" *-- "0..*" Lap
+Session "1" *-- "0..*" ControlCommand
+Race "1" *-- "1..*" RaceEntry
+RaceEntry "0..*" -- "1" Session : times >
+Lap "0..*" -- "0..1" Race : counts for >
+TelemetrySample "0..*" ..> "1" Track : located on >
+Lap "0..*" ..> "1" Track : timed against >
+KPI ..> Session : computed from >
+KPI ..> Race : classification of >
+@enduml

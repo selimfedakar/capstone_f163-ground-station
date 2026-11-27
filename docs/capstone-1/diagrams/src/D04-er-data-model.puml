@@ -1,0 +1,81 @@
+@startuml D04-er-data-model
+!include _style.iuml
+title D-04 Logical data model (SQLite, contract v1.1 section 5)
+hide methods
+skinparam linetype ortho
+
+entity sessions {
+  * id : INTEGER <<PK>>
+  --
+  * car_id : TEXT
+  * mode : TEXT
+  * started_at : REAL
+  ended_at : REAL
+  fw : TEXT
+}
+entity telemetry {
+  * session_id : INTEGER <<FK>>
+  * seq : INTEGER
+  * t : REAL
+  --
+  ax, ay, az : REAL
+  gx, gy, gz : REAL
+  lat, lon : REAL
+  speed_mps : REAL
+  heading_deg : REAL
+  battery_v : REAL
+  steering, throttle : REAL
+  recv_t : REAL
+  off_track : INTEGER
+  track_s : REAL
+}
+entity laps {
+  * session_id : INTEGER <<FK>>
+  * lap_number : INTEGER
+  * lap_time_s : REAL
+  * t : REAL
+  --
+  recv_t : REAL
+  valid : INTEGER
+  source : TEXT
+  off_track_s : REAL
+  car_time_s : REAL
+  race_id : INTEGER <<FK>>
+  race_lap : INTEGER
+}
+entity control_log {
+  * session_id : INTEGER <<FK>>
+  * ts : REAL
+  * throttle : REAL
+  * steering : REAL
+  --
+  recv_t : REAL
+  forwarded : INTEGER
+  ack_rtt_ms : REAL
+  ui_rtt_ms : REAL
+}
+entity races {
+  * id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  laps_target : INTEGER
+  * started_at : REAL
+  ended_at : REAL
+}
+entity race_entries {
+  * race_id : INTEGER <<PK, FK>>
+  * session_id : INTEGER <<PK, FK>>
+  --
+  * car_id : TEXT
+  start_t : REAL
+  end_t : REAL
+  * joined_at : REAL
+}
+
+sessions ||--o{ telemetry
+sessions ||--o{ laps
+sessions ||--o{ control_log
+races ||--o{ race_entries
+sessions ||--o{ race_entries
+races |o--o{ laps
+@enduml
