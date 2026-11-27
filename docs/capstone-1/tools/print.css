@@ -5,7 +5,7 @@ body { margin: 0; background: #fff; }
 header#title-block-header { page-break-after: always; padding: 70mm 0 0 12mm; border-left: 6px solid var(--ink); min-height: 200mm; }
 header#title-block-header .title { font-size: 30pt; line-height: 1.1; margin: 0 0 6mm; border: 0; page-break-before: avoid; }
 header#title-block-header .subtitle { font-size: 13pt; color: var(--muted); margin: 0; }
-header#title-block-header::after { content: "SEN4991 Capstone Project I, Fall 2026-2027, Bahçeşehir University. SEN lane: Ahmet Selim Fedakar, Cüneytemir Çiftsüren. Advisors: Serkan Şimşek, Tarkan Aydın, Ercan Ertürk. Package status: end of week 1, 27 November 2026."; display: block; margin-top: 24mm; color: var(--muted); font-size: 10pt; max-width: 125mm; }
+header#title-block-header::after { content: "SEN4991 Capstone Project I, Fall 2026-2027, Bahçeşehir University\A\A Software Engineering: Ahmet Selim Fedakar, Cüneytemir Çiftsüren, Ziya Doğan Kuş\A Computer Engineering: Mithatcan Temizkan, Ali Berkay Dağdeviren\A Mechatronics: Almila Özel, Mert Erol İzmirlioğlu\A\A Advisors: Dr. Öğr. Üyesi Serkan Şimşek, Doç. Dr. Tarkan Aydın, Prof. Dr. Ercan Ertürk\A\A Package status: end of week 1, 27 November 2026"; display: block; margin-top: 24mm; color: var(--muted); font-size: 10pt; max-width: 150mm; white-space: pre-line; line-height: 1.6; }
 nav#TOC { page-break-after: always; }
 nav#TOC::before { content: "Contents"; display: block; font-size: 18pt; font-weight: 700; margin-bottom: 4mm; }
 nav#TOC ul { list-style: none; padding-left: 5mm; margin: 0; }

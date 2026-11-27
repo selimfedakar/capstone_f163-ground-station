@@ -14,7 +14,8 @@ date: "2026-11-27"
 | Status | Draft for advisor review |
 | Course | SEN4991 Capstone Project I, Fall 2026-2027, Bahçeşehir University |
 | Advisors | Serkan Şimşek, Tarkan Aydın, Ercan Ertürk |
-| SEN lane | Ahmet Selim Fedakar, Cüneytemir Çiftsüren |
+| SEN lane | Ahmet Selim Fedakar, Cüneytemir Çiftsüren, Ziya Doğan Kuş |
+| Other lanes | Computer Engineering: Mithatcan Temizkan, Ali Berkay Dağdeviren. Mechatronics: Almila Özel, Mert Erol İzmirlioğlu |
 | Structure | ISO/IEC/IEEE 29148:2018, clause 9.6 (SRS content), adapted to the capstone scope |
 
 ## Revision history
@@ -22,7 +23,7 @@ date: "2026-11-27"
 | Version | Date | Change | Prepared by | Reviewed by |
 |---|---|---|---|---|
 | 1.0 | 2026-11-14 | First SRS, 28 FR + 12 NFR, IEEE 830 style (`docs/SRS.md`) | A. S. Fedakar | SEN lane |
-| 2.0 | 2026-11-27 | Restructured to ISO/IEC/IEEE 29148. Added stakeholder needs, rationale, fit criteria, priority and verification method to every requirement. Added lap timing, race, command acknowledgement, sensor-error and export requirements found while prototyping. Moved data definitions to the data dictionary and traceability to its own matrix. | C. Çiftsüren | pending: A. S. Fedakar, advisors |
+| 2.0 | 2026-11-27 | Restructured to ISO/IEC/IEEE 29148. Added stakeholder needs, rationale, fit criteria, priority and verification method to every requirement. Added lap timing, race, command acknowledgement, sensor-error and export requirements found while prototyping. Moved data definitions to the data dictionary and traceability to its own matrix. | C. Çiftsüren | pending: A. S. Fedakar, Z. D. Kuş, advisors |
 
 ---
 

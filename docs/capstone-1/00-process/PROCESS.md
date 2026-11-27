@@ -76,8 +76,8 @@ Deadlines set by the course (portal submission date, presentation date) are to b
 | Identification | Every document has an ID (`F163-SEN-xxx`), a version and a revision history. |
 | Requirement IDs | `FR-<area>-NN`, `NFR-<area>-NN`; never reused or renumbered. |
 | Storage | All documents are Markdown in `docs/capstone-1/` in the Git repository; diagrams are PlantUML sources in `diagrams/src/`, rendered by `build.sh`. A PDF and DOCX are generated for submission. |
-| Review | A document is *baselined* when the other SEN member has reviewed it and the advisor has seen it. Review comments are GitHub pull-request comments. |
-| Change after baseline | Open a change request (issue labelled `CR`) stating the requirement IDs affected, the reason and the impact on design and tests; apply after both SEN members agree; bump the minor version. Changes to IF-1 also need the CMP lane. |
+| Review | A document is *baselined* when another SEN member has reviewed it and the advisor has seen it. Review comments are GitHub pull-request comments. |
+| Change after baseline | Open a change request (issue labelled `CR`) stating the requirement IDs affected, the reason and the impact on design and tests; apply after the SEN members agree; bump the minor version. Changes to IF-1 also need the CMP lane. |
 | Versions | 0.x drafts, 1.0 first baseline, 1.x approved changes, 2.0 major restructure. |
 
 ## 6. Meetings and communication
@@ -85,5 +85,5 @@ Deadlines set by the course (portal submission date, presentation date) are to b
 | Meeting | Who | When | Record |
 |---|---|---|---|
 | Advisor meeting | Whole F163 team and advisors | As scheduled by the advisors (currently Fridays 15:30, D329) | Minutes in `00-process/TASKS.md` section 3 |
-| SEN lane sync (proposed) | Ahmet Selim, Cüneytemir | Twice a week | Task board (GitHub Projects, proposed) |
+| SEN lane sync (proposed) | Ahmet Selim, Cüneytemir, Ziya | Twice a week | Task board (GitHub Projects, proposed) |
 | Cross-lane interface review | SEN and CMP | On every contract change | Contract revision history |

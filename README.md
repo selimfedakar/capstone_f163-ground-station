@@ -57,24 +57,20 @@ over `docs/CONTRACT.md`.
 
 ## Team
 
-Eight students across three departments. This repo is owned by the Software
+Seven students across three departments. This repo is owned by the Software
 Engineering lane; everyone builds against the same interface contract.
 
-| Member | Department | GitHub |
-|---|---|---|
-| Ahmet Selim Fedakar | Software Engineering | [@selimfedakar](https://github.com/selimfedakar) |
-| Cuneytemir Ciftsuren | Software Engineering | TBA |
-| Mithatcan Temizkan | Computer Engineering | TBA |
-| TBA | TBA | TBA |
-| TBA | TBA | TBA |
-| TBA | TBA | TBA |
-| TBA | TBA | TBA |
-| TBA | TBA | TBA |
+| Member | Department | Lane | GitHub |
+|---|---|---|---|
+| Ahmet Selim Fedakar | Software Engineering | Ground station | [@selimfedakar](https://github.com/selimfedakar) |
+| Cüneytemir Çiftsüren | Software Engineering | Ground station | TBA |
+| Ziya Doğan Kuş | Software Engineering | Ground station | TBA |
+| Mithatcan Temizkan | Computer Engineering | Onboard software | TBA |
+| Ali Berkay Dağdeviren | Computer Engineering | Onboard software | TBA |
+| Almila Özel | Mechatronics Engineering | Vehicle hardware | TBA |
+| Mert Erol İzmirlioğlu | Mechatronics Engineering | Vehicle hardware | TBA |
 
-Rows marked TBA are filled in as teammates confirm their names, departments,
-and GitHub handles (roster lives on the university capstone portal).
-
-**Advisors:** Serkan Simsek, Tarkan Aydin, Ercan Erturk
+**Advisors:** Dr. Öğr. Üyesi Serkan Şimşek, Doç. Dr. Tarkan Aydın, Prof. Dr. Ercan Ertürk
 
 ## What works today
 
