@@ -1,0 +1,45 @@
+@startuml D02-use-case-overview
+!include _style.iuml
+title D-02 Use-case model: F163 ground station
+left to right direction
+
+actor "Operator" as OP
+actor "Race director" as RD
+actor "Team analyst" as AN
+actor "Track administrator" as TA
+actor "Vehicle\n(CMP onboard stack\nor simulator)" as VH <<system>>
+
+rectangle "F163 Ground Station" {
+  usecase "UC-01 Connect vehicle\nand open session" as UC01
+  usecase "UC-02 Stream and record\ntelemetry" as UC02
+  usecase "UC-03 Monitor cars live" as UC03
+  usecase "UC-04 Drive a car manually" as UC04
+  usecase "UC-05 Reset car to\nstart line" as UC05
+  usecase "UC-06 Time and validate laps" as UC06
+  usecase "UC-07 Run a race" as UC07
+  usecase "UC-08 Review session report" as UC08
+  usecase "UC-09 Review race results" as UC09
+  usecase "UC-10 Export data (CSV)" as UC10
+  usecase "UC-11 Configure track" as UC11
+  usecase "Measure command latency" as UCL
+}
+
+VH -- UC01
+VH -- UC02
+OP -- UC04
+OP -- UC05
+OP -- UC03
+RD -- UC03
+RD -- UC07
+AN -- UC08
+AN -- UC09
+AN -- UC10
+TA -- UC11
+
+UC02 ..> UC06 : <<include>>
+UC04 ..> UCL : <<include>>
+UC07 ..> UC05 : <<include>>
+UC07 ..> UC06 : <<include>>
+UC09 ..> UC10 : <<extend>>
+UC08 ..> UC10 : <<extend>>
+@enduml

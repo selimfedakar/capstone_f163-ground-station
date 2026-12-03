@@ -1,5 +1,7 @@
 # Software Architecture Document
 
+> **Superseded.** This document is kept for history. The current version is `docs/capstone-1/02-design/DESIGN.md`.
+
 Project 2627-F-163 Autonomous RC Car Racing Platform, Software Engineering (SEN) lane.
 Author and SEN lane owner: Ahmet Selim Fedakar. SEN lane members: Ahmet Selim Fedakar, Cuneytemir Ciftsuren.
 Advisors: Serkan Simsek, Tarkan Aydin, Ercan Erturk.

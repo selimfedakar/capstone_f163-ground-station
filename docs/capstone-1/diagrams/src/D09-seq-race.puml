@@ -1,0 +1,42 @@
+@startuml D09-seq-race
+!include _style.iuml
+title D-09 Sequence: race from start to automatic finish (UC-07)
+autonumber
+
+actor "Race director" as R
+participant "Web client" as W
+participant "REST API" as A
+participant "Race control" as RC
+participant "Vehicle gateway\n+ lap timing" as G
+participant "Vehicles" as V
+participant "Storage" as D
+
+R -> W : name, lap target, Start race
+W -> A : POST /api/races {name, laps}
+A -> RC : start_race()
+alt a race is running or no car connected
+  RC --> A : RaceError
+  A --> W : 409 Conflict
+else
+  RC -> D : create race
+  loop each connected car
+    RC -> V : reset
+    RC -> G : start lap timing at car's last t\n(grace 1.5 s for the reset jump)
+    RC -> D : add race entry (start_t)
+  end
+  RC -> W : race {id, name, laps_target, cars}
+  A --> W : 201 Created
+end
+
+loop while racing
+  V -> G : telemetry ...
+  G -> D : lap (race_id, race_lap)
+  G -> W : lap {race_lap, race_time_s}
+  W -> A : GET /api/races/{id} (standings)
+  alt race_lap >= laps_target
+    G -> RC : finish_race(reason)
+    RC -> D : set entry end times; ended_at
+    RC -> W : race {race: null, finished}
+  end
+end
+@enduml

@@ -1,0 +1,21 @@
+@startuml D10-state-lap-tracker
+!include _style.iuml
+title D-10 State machine: lap tracker for one car (UC-06)
+
+[*] --> Idle
+Idle : no lap timer running
+Idle --> Timing : speed > 0.1 m/s\n/ start timer at t
+Idle --> Timing : race start\n/ start timer at flag time
+
+state Timing {
+  [*] --> OnTrack
+  OnTrack --> OffTrack : distance to centreline > width/2
+  OffTrack --> OnTrack : back inside limits
+  OffTrack : off-track time accumulates
+}
+
+Timing --> Timing : forward crossing, progress >= 90 % of length\n/ emit lap(valid = off-track time <= 0.25 s);\nrestart timer at interpolated crossing
+Timing --> Timing : forward crossing, progress < 90 %\n/ no lap; restart timer at crossing
+Timing --> Idle : implausible jump (> 1 m and > 15 m/s)\n/ abandon lap in progress
+Timing --> Idle : reset received / abandon
+@enduml

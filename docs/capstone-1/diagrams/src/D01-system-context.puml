@@ -1,0 +1,25 @@
+@startuml D01-system-context
+!include _style.iuml
+title D-01 System context: F163 platform and the SEN lane boundary
+left to right direction
+
+actor "Operator\n(driver)" as OP
+actor "Race director" as RD
+actor "Team analyst" as AN
+actor "Track administrator" as TA
+
+rectangle "F163 Autonomous RC Car Racing Platform" {
+  rectangle "Mechatronics lane\n--\nChassis, motors, steering servo\nSensors: IMU, GNSS, wheel speed, battery\nWireless link (Wi-Fi / Bluetooth, TBD)" as MECH
+  rectangle "Computer Engineering lane\n--\nOnboard computer (Raspberry Pi / Jetson)\nPerception, planning, control\nRacing strategy (auto mode)" as CMP
+  rectangle "**Software Engineering lane (this package)**\n--\n**Ground station**\nOperator UI, telemetry pipeline,\nrace timing, post-race analytics" as SEN #e6e8e1
+}
+
+MECH --> CMP : raw sensor signals,\nactuator commands
+CMP --> SEN : IF-1 vehicle link\n(WebSocket /ws/car, JSON)\ntelemetry 20 Hz, laps, acks
+SEN --> CMP : IF-1 control commands,\nreset (manual mode)
+
+OP --> SEN : IF-2 drive
+RD --> SEN : IF-2 run races
+AN --> SEN : IF-3 review, export
+TA --> SEN : IF-4 track definition file
+@enduml

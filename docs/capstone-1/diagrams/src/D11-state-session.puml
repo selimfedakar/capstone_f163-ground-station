@@ -1,0 +1,20 @@
+@startuml D11-state-session
+!include _style.iuml
+title D-11 State machine: vehicle session lifecycle (UC-01)
+
+[*] --> Connecting : socket accepted
+Connecting --> Open : valid hello\n/ create session, hello_ack, car_connected
+Connecting --> Connecting : message before hello\n/ ignore
+state Open {
+  [*] --> Free
+  Free --> Racing : race starts or car joins a running race
+  Racing --> Free : race finishes
+}
+Open --> Closed : socket closed\n/ flush, ended_at, car_disconnected
+Open --> Closed : same car_id reconnects\n/ old socket superseded
+Closed --> [*]
+note right of Closed
+  A session left open by a server crash
+  is closed at the next server start.
+end note
+@enduml
