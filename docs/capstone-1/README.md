@@ -4,6 +4,8 @@ Software Engineering lane of project 2627-F-163 *Autonomous RC Car Racing Platfo
 
 This folder is the Capstone I deliverable of the SEN lane: the engineering baseline that Capstone II will implement. It is organised by development phase (see `00-process/PROCESS.md`). The code elsewhere in the repository is a frozen **feasibility prototype** used to check that the requirements are achievable and testable; it is evidence, not the deliverable.
 
+**The whole package as one document:** [F163-SEN-Capstone1-Package.pdf](F163-SEN-Capstone1-Package.pdf) (41 pages; this is the version shown to the advisors) and [F163-SEN-Capstone1-Package.docx](F163-SEN-Capstone1-Package.docx). Both are generated from the Markdown files below by `build.sh`; edit the Markdown, then rebuild.
+
 ## Contents and status (end of week 1, 2026-11-27)
 
 | Phase | Document | ID | Version | Status |
@@ -47,4 +49,4 @@ Diagrams D-01…D-12 are in `diagrams/` (PlantUML sources in `src/`, rendered PN
 docs/capstone-1/build.sh
 ```
 
-Needs PlantUML, pandoc and Google Chrome (`brew install plantuml pandoc`). Output goes to `docs/capstone-1/dist/`.
+Needs PlantUML, pandoc and Google Chrome (`brew install plantuml pandoc`). Output goes to `docs/capstone-1/dist/` (not committed). To publish a new version, copy the PDF and DOCX from `dist/` over the ones in this folder.
